@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Docker Login
-        run: docker login -u sebasp23 -p ${{ secrets.DOCKERHUB_PAT }}
+        run: echo "${{ secrets.DOCKERHUB_PAT }}" | docker login -u sebasp23 --password-stdin
 
       - name: Build Docker image
         run: docker build -t sebasp23/mi-primera-imagen:${{ github.run_id }} .
